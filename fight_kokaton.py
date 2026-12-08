@@ -86,7 +86,10 @@ class Bird:
 
 
 class Score:
-    def __init__(self):
+    """
+    スコアの表示に関するクラス
+    """
+    def __init__(self) -> None: 
         self.fonto = pg.font.Font(None, 50)
         self.color = (0, 0, 255)
         self.score = 0
@@ -94,7 +97,7 @@ class Score:
         self.rct = self.img.get_rect()
         self.rct.center = 100, HEIGHT - 50
 
-    def update(self, screen: pg.Surface):
+    def update(self, screen: pg.Surface) -> None:
         self.img = self.fonto.render(f"Score: {self.score}", 0, self.color)
         screen.blit(self.img, self.rct)
 
